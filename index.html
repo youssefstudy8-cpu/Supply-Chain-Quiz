@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Supply Chain Management - Interactive Quiz</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --correct-bg: #ecfdf5;
+    --correct-border: #10b981;
+    --correct-text: #065f46;
+    --wrong-bg: #fef2f2;
+    --wrong-border: #ef4444;
+    --wrong-text: #991b1b;
+    --divider: #94a3b8;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.6rem;
+  }
+
+  .header p {
+    margin: 0 0 12px 0;
+    font-size: 0.95rem;
+    opacity: 0.9;
+  }
+
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .stat-badge {
+    background: rgba(255, 255, 255, 0.18);
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  .reset-btn {
+    background: #ffffff;
+    color: #1e3a8a;
+    border: none;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+  }
+
+  .reset-btn:hover {
+    background: #e2e8f0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 28px auto;
+    padding: 0 16px 60px 16px;
+  }
+
+  .question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    transition: border-color 0.2s;
+  }
+
+  .question-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin: 0 0 14px 0;
+    color: #0f172a;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.98rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: #eff6ff;
+    border-color: var(--primary);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .option-btn.selected-correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+    font-weight: 600;
+  }
+
+  .option-btn.selected-wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+    font-weight: 600;
+  }
+
+  .option-btn.reveal-correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+    font-weight: 600;
+  }
+
+  .feedback-box {
+    margin-top: 16px;
+    padding: 15px 18px;
+    border-radius: 8px;
+    font-size: 0.96rem;
+    display: none;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.75;
+  }
+
+  .feedback-box.correct {
+    display: block;
+    background: var(--correct-bg);
+    border-right: 5px solid var(--correct-border);
+    color: #064e3b;
+  }
+
+  .feedback-box.wrong {
+    display: block;
+    background: var(--wrong-bg);
+    border-right: 5px solid var(--wrong-border);
+    color: #7f1d1d;
+  }
+
+  .feedback-status {
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .feedback-detail {
+    margin: 5px 0;
+  }
+
+  .pdf-divider {
+    border: none;
+    height: 2px;
+    background-color: #64748b;
+    margin: 34px 0;
+    border-radius: 2px;
+  }
+
+  .section-gap {
+    height: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Introduction to Supply Chain Management — Questions</h1>
+  <p>اختر الإجابة لكل سؤال لمعرفة النتيجة والشرح التفصيلي فوراً</p>
+  <div class="stats-bar">
+    <span class="stat-badge" id="score-display">النتيجة: 0 / 100</span>
+    <span class="stat-badge" id="answered-display">تم حل: 0 / 100</span>
+    <button class="reset-btn" onclick="resetQuiz()">إعادة الاختبار 🔄</button>
+  </div>
+</div>
+
+<div class="container" id="quiz-container"></div>
+
+<script>
+const quizData = [
+  // ================= SECTION 1: Introduction to SCM (1 - 50) =================
+  {
+    q: "1. What is a supply chain?",
+    options: [
+      "A) Only a transportation system",
+      "B) A system connecting suppliers, organizations, activities, and customers",
+      "C) Only a manufacturing process",
+      "D) Only a warehouse system"
+    ],
+    correct: 1,
+    whyWrong: [
+      "النقل (Transportation) هو مجرد جزء واحد من سلسلة الإمداد وليس السلسلة كلها.",
+      "",
+      "التصنيع (Manufacturing) هو مرحلة واحدة فقط من مراحل السلسلة.",
+      "التخزين (Warehousing) هو نشاط واحد داخل السلسلة ولا يمثل النظام بالكامل."
+    ],
+    whyCorrect: "سلسلة الإمداد (Supply Chain) هي نظام متكامل يربط الموردين، المؤسسات، الأنشطة، والموارد وصولاً إلى العميل النهائي."
+  },
+  {
+    q: "2. Which product is used as the real-life example in the chapter?",
+    options: [
+      "A) A car",
+      "B) A computer",
+      "C) A mobile phone",
+      "D) A refrigerator"
+    ],
+    correct: 2,
+    whyWrong: [
+      "السيارة لم تُستخدم كمثال رئيسي في هذا الفصل.",
+      "الكمبيوتر لم يكن المثال التطبيقي المذكور في الفصل.",
+      "",
+      "الثلاجة لم تُذكر كمثال في شرح سلسلة الإمداد."
+    ],
+    whyCorrect: "تم استخدام الهاتف المحمول (Mobile phone) كمثال واقعي لتوضيح مراحل سلسلة الإمداد من المواد الخام حتى العميل."
+  },
+  {
+    q: "3. What is the first stage in the mobile phone supply chain?",
+    options: [
+      "A) Retail shop",
+      "B) Distribution",
+      "C) Raw materials",
+      "D) Customer"
+    ],
+    correct: 2,
+    whyWrong: [
+      "متجر التجزئة (Retail shop) يأتي في نهاية السلسلة قبل العميل مباشرة.",
+      "التوزيع (Distribution) يحدث بعد تصنيع المنتج.",
+      "",
+      "العميل (Customer) هو المحطة الأخيرة في سلسلة الإمداد وليس الأولى."
+    ],
+    whyCorrect: "تبدأ سلسلة إمداد الهاتف المحمول بمرحلة المواد الخام (Raw materials) مثل المعادن والبلاستيك."
+  },
+  {
+    q: "4. Which of the following can be a raw material used in a mobile phone?",
+    options: [
+      "A) Metals",
+      "B) Finished phones",
+      "C) Retail shops",
+      "D) Warehouses"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "الهواتف الجاهزة (Finished phones) هي المنتج النهائي بعد التصنيع وليست مادة خام.",
+      "متاجر التجزئة هي أماكن بيع وليست مواد خام.",
+      "المخازن هي منشآت لتخزين المنتجات وليست مواد خام."
+    ],
+    whyCorrect: "المعادن (Metals) تُعد من المواد الخام الأساسية التي تدخل في تصنيع مكونات الهاتف المحمول."
+  },
+  {
+    q: "5. Which of the following is a component of a mobile phone?",
+    options: [
+      "A) Warehouse",
+      "B) Battery",
+      "C) Distributor",
+      "D) Retailer"
+    ],
+    correct: 1,
+    whyWrong: [
+      "المخزن (Warehouse) هو مكان لتخزين البضائع وليس جزءاً من الهاتف.",
+      "",
+      "الموزع (Distributor) هو جهة مسؤولة عن نقل وتوزيع المنتجات.",
+      "تاجر التجزئة (Retailer) هو المتجر الذي يبيع الهاتف للعميل."
+    ],
+    whyCorrect: "البطارية (Battery) هي أحد المكونات الأساسية (Components) التي تُجمَّع لتكوين الهاتف المحمول."
+  },
+  {
+    q: "6. What happens at the mobile phone factory?",
+    options: [
+      "A) Phones are sold directly to customers only",
+      "B) Raw materials are stored permanently",
+      "C) Phones are assembled and tested",
+      "D) Customers place orders only"
+    ],
+    correct: 2,
+    whyWrong: [
+      "المصنع وظيفته الإنتاج والتصنيع وليس البيع المباشر للعملاء فقط.",
+      "المواد الخام لا تُخزن للأبد بل تُستخدم في التصنيع.",
+      "",
+      "تقديم الطلبات يتم عبر قنوات البيع وليس هو النشاط الرئيسي للمصنع."
+    ],
+    whyCorrect: "في المصنع يتم تجميع مكونات الهاتف واختبارها (Assembled and tested) للتأكد من جودتها قبل شحنها."
+  },
+  {
+    q: "7. After manufacturing, where are mobile phones transported first according to the example?",
+    options: [
+      "A) Customers",
+      "B) Warehouses",
+      "C) Raw material suppliers",
+      "D) Factories"
+    ],
+    correct: 1,
+    whyWrong: [
+      "المنتجات لا تذهب للعملاء مباشرة في مثال الهاتف بل تمر عبر التخزين والتوزيع والتجزئة.",
+      "",
+      "موردو المواد الخام هم بداية السلسلة ولا تُنقل إليهم الهواتف المصنعة.",
+      "الهواتف خرجت للتو من المصنع فلا تعود إليه."
+    ],
+    whyCorrect: "وفقاً لمثال الفصل، بعد التصنيع تُنقل الهواتف أولاً إلى المخازن (Warehouses) تمهيداً لتوزيعها."
+  },
+  {
+    q: "8. Which sequence correctly represents the mobile phone supply chain?",
+    options: [
+      "A) Customer → Retail → Factory → Supplier",
+      "B) Factory → Customer → Supplier → Warehouse",
+      "C) Raw Materials → Components → Manufacturing → Warehouse → Distribution → Retail → Customer",
+      "D) Retail → Warehouse → Supplier → Customer"
+    ],
+    correct: 2,
+    whyWrong: [
+      "هذا الترتيب معكوس (يبدأ بالعميل وينتهي بالمورد).",
+      "هذا الترتيب غير منطقي حيث يضع العميل قبل المورد والمخزن.",
+      "",
+      "هذا الترتيب يبدأ بمتاجر التجزئة قبل الموردين وهذا غير صحيح."
+    ],
+    whyCorrect: "هذا هو التسلسل الصحيح لسلسلة الإمداد: المواد الخام ← المكونات ← التصنيع ← المخازن ← التوزيع ← التجزئة ← العميل."
+  },
+  {
+    q: "9. What connects the different activities involved in producing and delivering a product?",
+    options: [
+      "A) Supply chain",
+      "B) Marketing only",
+      "C) Accounting only",
+      "D) Advertising"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "التسويق يركز على الترويج والبيع ولا يربط كل عمليات الإنتاج والتوصيل.",
+      "المحاسبة تختص بالأمور المالية فقط.",
+      "الإعلان هو أداة ترويجية ولا يدير تدفق الإنتاج والتوصيل."
+    ],
+    whyCorrect: "سلسلة الإمداد (Supply chain) هي التي تربط جميع الأنشطة المختلفة المتعلقة بإنتاج المنتج وتوصيله للعميل."
+  },
+  {
+    q: "10. A supply chain includes organizations, people, technology, activities, information, and:",
+    options: [
+      "A) Buildings only",
+      "B) Resources",
+      "C) Advertisements only",
+      "D) Customers only"
+    ],
+    correct: 1,
+    whyWrong: [
+      "المباني وحدها لا تكفي لتعريف مكونات سلسلة الإمداد الشاملة.",
+      "",
+      "الإعلانات ليست عنصراً أساسياً في تعريف مكونات سلسلة الإمداد.",
+      "العملاء هم جزء من السلسلة ولكن المصطلح الأشمل المكمل للتعريف هو الموارد (Resources)."
+    ],
+    whyCorrect: "وفقاً لتعريف الفصل، تشمل سلسلة الإمداد المؤسسات، الأفراد، التكنولوجيا، الأنشطة، المعلومات، والموارد (Resources)."
+  },
+  {
+    q: "11. In simple words, a supply chain moves a product from:",
+    options: [
+      "A) Customer to supplier",
+      "B) Retailer to factory",
+      "C) Raw materials to the final customer",
+      "D) Warehouse to supplier"
+    ],
+    correct: 2,
+    whyWrong: [
+      "حركة المنتج تكون من المورد إلى العميل وليس العكس.",
+      "تاجر التجزئة يستلم من المصنع/الموزع ولا ينقل المنتج للمصنع.",
+      "",
+      "المخزن يرسل المنتج للتوزيع/العميل وليس لمورد المواد الخام."
+    ],
+    whyCorrect: "ببساطة، تقوم سلسلة الإمداد بنقل المنتج وتحويله من مرحلة المواد الخام (Raw materials) حتى يصل إلى العميل النهائي (Final customer)."
+  },
+  {
+    q: "12. How many main parts of a supply chain are identified in the chapter?",
+    options: [
+      "A) Two",
+      "B) Three",
+      "C) Four",
+      "D) Five"
+    ],
+    correct: 1,
+    whyWrong: [
+      "عدد الأجزاء الرئيسية في الفصل أكثر من جزأين.",
+      "",
+      "ليست أربعة أجزاء رئيسية.",
+      "ليست خمسة أجزاء رئيسية."
+    ],
+    whyCorrect: "حدد الفصل ثلاثة (Three) أجزاء رئيسية لسلسلة الإمداد وهي: التوريد (Supply)، التصنيع (Manufacturing)، والتوزيع (Distribution)."
+  },
+  {
+    q: "13. The Supply part of a supply chain is mainly concerned with:",
+    options: [
+      "A) Raw materials",
+      "B) Customer complaints",
+      "C) Advertising",
+      "D) Finished product sales"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "شكاوى العملاء تتعلق بخدمة العملاء ما بعد البيع.",
+      "الإعلانات تتعلق بالتسويق.",
+      "مبيعات المنتجات النهائية تتعلق بالتوزيع والتجزئة."
+    ],
+    whyCorrect: "جزء التوريد (Supply) يركز بشكل أساسي على توفير المواد الخام (Raw materials) والمكونات اللازمة للإنتاج."
+  },
+  {
+    q: "14. Which question is related to the Supply part?",
+    options: [
+      "A) What material do we need?",
+      "B) Which customer should receive the product first?",
+      "C) Which advertisement should we use?",
+      "D) What color should the shop be?"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "تحديد أي عميل يستلم المنتج أولاً يتعلق بالتوزيع وجدولة التسليم.",
+      "اختيار الإعلان يتعلق بالتسويق.",
+      "لون المتجر يتعلق بتصميم متاجر التجزئة."
+    ],
+    whyCorrect: "السؤال عن المواد التي نحتاجها (What material do we need?) هو سؤال جوهري في مرحلة التوريد (Supply)."
+  },
+  {
+    q: "15. Which of the following is a supply-related question?",
+    options: [
+      "A) Where is the supplier located?",
+      "B) What is the customer's favorite color?",
+      "C) How should the product be advertised?",
+      "D) How many employees work in the retail shop?"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "تفضيلات العميل تتعلق بالتسويق وتصميم المنتج.",
+      "كيفية الإعلان تتعلق بالتسويق.",
+      "عدد موظفي متجر التجزئة يتعلق بإدارة التجزئة."
+    ],
+    whyCorrect: "معرفة موقع المورد (Where is the supplier located?) ترتبط مباشرة بإدارة التوريد (Supply) وتكاليف الشحن والوقت."
+  },
+  {
+    q: "16. Manufacturing converts raw materials and components into:",
+    options: [
+      "A) Suppliers",
+      "B) Finished products",
+      "C) Warehouses",
+      "D) Customers"
+    ],
+    correct: 1,
+    whyWrong: [
+      "الموردون هم من يزودون المصنع بالمواد.",
+      "",
+      "المخازن هي أماكن لحفظ المنتجات.",
+      "العملاء هم من يشترون المنتجات."
+    ],
+    whyCorrect: "عملية التصنيع (Manufacturing) تقوم بتحويل المواد الخام والمكونات إلى منتجات نهائية جاهزة للاستخدام (Finished products)."
+  },
+  {
+    q: "17. Which of the following is an example of manufacturing?",
+    options: [
+      "A) Electronic components + battery + screen + body → Mobile Phone",
+      "B) Customer → Retailer",
+      "C) Warehouse → Distributor",
+      "D) Customer → Supplier"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "هذا يمثل حركة العميل نحو المتجر.",
+      "هذا يمثل حركة نقل/توزيع المنتج وليس تصنيعه.",
+      "هذا لا يمثل عملية تصنيع."
+    ],
+    whyCorrect: "تجميع المكونات الإلكترونية والبطارية والشاشة والهيكل لإنتاج هاتف محمول هو مثال مباشر على التصنيع (Manufacturing)."
+  },
+  {
+    q: "18. The main purpose of distribution is to:",
+    options: [
+      "A) Produce raw materials",
+      "B) Make finished products reach customers",
+      "C) Design products",
+      "D) Select employees"
+    ],
+    correct: 1,
+    whyWrong: [
+      "إنتاج أو استخراج المواد الخام يخص الموردين.",
+      "",
+      "تصميم المنتجات يخص قسم البحث والتطوير.",
+      "اختيار الموظفين يخص الموارد البشرية."
+    ],
+    whyCorrect: "الهدف الرئيسي من التوزيع (Distribution) هو إيصال المنتجات النهائية إلى العملاء (Make finished products reach customers)."
+  },
+  {
+    q: "19. Which sequence represents distribution?",
+    options: [
+      "A) Customer → Retailer → Factory → Supplier",
+      "B) Factory → Warehouse → Distributor → Retailer → Customer",
+      "C) Supplier → Customer → Factory → Warehouse",
+      "D) Retailer → Supplier → Distributor → Factory"
+    ],
+    correct: 1,
+    whyWrong: [
+      "هذا ترتيب عكسي يبدأ من العميل.",
+      "",
+      "المنتج لا يذهب من المورد للعميل قبل التصنيع.",
+      "هذا ترتيب عشوائي وغير صحيح."
+    ],
+    whyCorrect: "مرحلة التوزيع تبدأ بخروج المنتج من المصنع (Factory) مروراً بالمخزن والموزع ومتجر التجزئة حتى يصل للعميل (Customer)."
+  },
+  {
+    q: "20. Which of the following is NOT one of the three main parts of the supply chain?",
+    options: [
+      "A) Supply",
+      "B) Manufacturing",
+      "C) Distribution",
+      "D) Advertising"
+    ],
+    correct: 3,
+    whyWrong: [
+      "التوريد (Supply) هو الجزء الأول الرئيسي.",
+      "التصنيع (Manufacturing) هو الجزء الثاني الرئيسي.",
+      "التوزيع (Distribution) هو الجزء الثالث الرئيسي.",
+      ""
+    ],
+    whyCorrect: "الإعلان (Advertising) هو نشاط تسويقي وليس أحد الأجزاء الثلاثة الرئيسية لسلسلة الإمداد (Supply, Manufacturing, Distribution)."
+  },
+  // --- DIVIDER 1 (After Q20) ---
+  { divider: true },
+  {
+    q: "21. What does SCM stand for?",
+    options: [
+      "A) Supply Customer Manufacturing",
+      "B) Supply Chain Management",
+      "C) Supplier Cost Management",
+      "D) Supply Control Manufacturing"
+    ],
+    correct: 1,
+    whyWrong: [
+      "اختصار غير صحيح.",
+      "",
+      "اختصار غير صحيح.",
+      "اختصار غير صحيح."
+    ],
+    whyCorrect: "SCM هو الاختصار القياسي لمصطلح إدارة سلسلة الإمداد (Supply Chain Management)."
+  },
+  {
+    q: "22. Supply Chain Management is mainly concerned with managing and coordinating:",
+    options: [
+      "A) Materials, information, and money",
+      "B) Employees, buildings, and advertisements",
+      "C) Products, colors, and packaging only",
+      "D) Customers, shops, and advertisements only"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "هذه ليست العناصر الثلاثة الأساسية لتدفقات سلسلة الإمداد.",
+      "الألوان والتغليف مجرد تفاصيل فرعية وليست جوهر التنسيق في SCM.",
+      "الإعلانات والمتاجر لا تمثل التدفقات الثلاثة التي تديرها SCM."
+    ],
+    whyCorrect: "إدارة سلسلة الإمداد تهتم بإدارة وتنسيق تدفق المواد (Materials)، والمعلومات (Information)، والأموال (Money)."
+  },
+  {
+    q: "23. Which of the following is an activity of Supply Chain Management?",
+    options: [
+      "A) Sourcing and procurement",
+      "B) Product painting only",
+      "C) Advertising design only",
+      "D) Office decoration"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "طلاء المنتجات هو خطوة تصنيعية جزئية فقط.",
+      "تصميم الإعلانات نشاط تسويقي.",
+      "تزيين المكاتب لا علاقة له بأنشطة سلسلة الإمداد."
+    ],
+    whyCorrect: "التوريد والشراء (Sourcing and procurement) من أهم الأنشطة الأساسية في إدارة سلسلة الإمداد."
+  },
+  {
+    q: "24. Which activity involves moving products from one location to another?",
+    options: [
+      "A) Transportation",
+      "B) Recruitment",
+      "C) Advertising",
+      "D) Product design"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "التوظيف (Recruitment) يخص الموارد البشرية.",
+      "الإعلان (Advertising) يخص التسويق.",
+      "تصميم المنتج (Product design) يخص الهندسة والتطوير."
+    ],
+    whyCorrect: "النقل (Transportation) هو النشاط المسؤول عن تحريك ونقل المنتجات من موقع إلى آخر."
+  },
+  {
+    q: "25. Which activity involves keeping products or materials in a specific location?",
+    options: [
+      "A) Warehousing",
+      "B) Advertising",
+      "C) Manufacturing design",
+      "D) Customer service only"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "الإعلان يخص الترويج.",
+      "تصميم التصنيع يخص الإنتاج.",
+      "خدمة العملاء تركز على دعم المشتري وليس حفظ البضائع."
+    ],
+    whyCorrect: "التخزين (Warehousing) هو النشاط المعني بحفظ وتخزين المواد والمنتجات في موقع محدد لحين الحاجة إليها."
+  },
+  {
+    q: "26. Inventory management is concerned with:",
+    options: [
+      "A) Managing inventory levels",
+      "B) Designing advertisements",
+      "C) Hiring salespeople",
+      "D) Designing retail shops"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "تصميم الإعلانات يخص التسويق.",
+      "تعيين مندوبي المبيعات يخص الموارد البشرية.",
+      "تصميم المتاجر يخص الديكور والتجزئة."
+    ],
+    whyCorrect: "إدارة المخزون (Inventory management) تهتم بمراقبة وإدارة مستويات المخزون (Managing inventory levels) لتجنب النقص أو التكدس."
+  },
+  {
+    q: "27. SCM includes collaboration with:",
+    options: [
+      "A) Suppliers and distributors",
+      "B) Customers only",
+      "C) Competitors only",
+      "D) Advertisers only"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "التعاون لا يقتصر على العملاء فقط بل يشمل شركاء السلسلة.",
+      "المنافسون ليسوا شركاء السلسلة الأساسيين في التنسيق التشغيلي.",
+      "المعلنون ليسوا العنصر الأساسي للتعاون في سلسلة الإمداد."
+    ],
+    whyCorrect: "تتطلب إدارة سلسلة الإمداد التعاون الوثيق مع الموردين والموزعين (Suppliers and distributors) لضمان سلاسة العمليات."
+  },
+  {
+    q: "28. The basic idea of SCM is to provide the right product at the:",
+    options: [
+      "A) Right time, right place, and right cost",
+      "B) Highest price and lowest quality",
+      "C) Cheapest location only",
+      "D) Largest warehouse only"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "هذا يتناقض تماماً مع أهداف إدارة سلسلة الإمداد.",
+      "الأمر لا يتعلق بأرخص موقع فقط بل بالتوازن بين الوقت والمكان والتكلفة.",
+      "حجم المخزن ليس هو الهدف الأساسي من سلسلة الإمداد."
+    ],
+    whyCorrect: "الفكرة الأساسية لـ SCM هي توفير المنتج المناسب في الوقت المناسب، والمكان المناسب، وبالتكلفة المناسبة (Right time, right place, and right cost)."
+  },
+  {
+    q: "29. How many important flows are identified in a supply chain?",
+    options: [
+      "A) One",
+      "B) Two",
+      "C) Three",
+      "D) Four"
+    ],
+    correct: 2,
+    whyWrong: [
+      "يوجد أكثر من تدفق واحد.",
+      "يوجد أكثر من تدفقين.",
+      "",
+      "التدفقات الرئيسية المحددة هي ثلاثة وليست أربعة."
+    ],
+    whyCorrect: "هناك ثلاثة (Three) تدفقات رئيسية في سلسلة الإمداد: تدفق المنتجات، تدفق المعلومات، والتدفق المالي."
+  },
+  {
+    q: "30. Which of the following represents the three main supply chain flows?",
+    options: [
+      "A) Product, Information, and financial flows",
+      "B) Product, Marketing, and Advertising flows",
+      "C) Customer, Factory, and Retail flows",
+      "D) Supply, Sales, and Marketing flows"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "التسويق والإعلان ليسا من التدفقات الثلاثة الرئيسية.",
+      "العميل والمصنع والمتجر هم أطراف (Entities) وليسوا تدفقات (Flows).",
+      "المبيعات والتسويق ليست التدفقات الثلاثة المعرّفة في الفصل."
+    ],
+    whyCorrect: "التدفقات الثلاثة الرئيسية في سلسلة الإمداد هي: تدفق المنتجات (Product)، وتدفق المعلومات (Information)، والتدفق المالي (Financial)."
+  },
+  // --- DIVIDER 2 (After Q30) ---
+  { divider: true },
+  {
+    q: "31. What does Product Flow refer to?",
+    options: [
+      "A) Movement of money",
+      "B) Movement of information",
+      "C) Physical movement of products",
+      "D) Movement of employees"
+    ],
+    correct: 2,
+    whyWrong: [
+      "حركة الأموال تسمى التدفق المالي (Financial Flow).",
+      "حركة البيانات والطلبات تسمى تدفق المعلومات (Information Flow).",
+      "",
+      "حركة الموظفين لا تمثل تدفق المنتجات."
+    ],
+    whyCorrect: "يشير تدفق المنتجات (Product Flow) إلى الحركة المادية الفعلية للبضائع والمنتجات (Physical movement of products) عبر السلسلة."
+  },
+  {
+    q: "32. Which sequence represents Product Flow?",
+    options: [
+      "A) Supplier → Factory → Warehouse → Customer",
+      "B) Customer → Supplier → Retailer",
+      "C) Customer → Bank → Supplier",
+      "D) Factory → Customer → Supplier"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "المنتجات المادية لا تتحرك من العميل إلى المورد.",
+      "البنك يرتبط بالتدفق المالي وليس بحركة المنتجات المادية.",
+      "المنتج لا يعود من العميل إلى المورد في التدفق الطبيعي."
+    ],
+    whyCorrect: "تتحرك المنتجات مادياً من المورد ← المصنع ← المخزن ← العميل (Supplier → Factory → Warehouse → Customer)."
+  },
+  {
+    q: "33. Which of the following is an example of Information Flow?",
+    options: [
+      "A) Customer orders",
+      "B) Physical products",
+      "C) Money payments",
+      "D) Raw materials"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "المنتجات المادية تمثل تدفق المنتجات (Product Flow).",
+      "المدفوعات المالية تمثل التدفق المالي (Financial Flow).",
+      "المواد الخام تمثل تدفق المنتجات."
+    ],
+    whyCorrect: "طلبات العملاء (Customer orders) هي بيانات يتم تبادلها بين أطراف السلسلة، لذا فهي مثال على تدفق المعلومات (Information Flow)."
+  },
+  {
+    q: "34. Which of the following is also part of Information Flow?",
+    options: [
+      "A) Demand forecasts",
+      "B) Batteries",
+      "C) Trucks",
+      "D) Finished products"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "البطاريات مكونات مادية (Product flow).",
+      "الشاحنات وسائل نقل مادية.",
+      "المنتجات النهائية تمثل تدفق المنتجات."
+    ],
+    whyCorrect: "توقعات الطلب (Demand forecasts) هي معلومات تُستخدم للتخطيط وتنسيق الإنتاج والتوريد، لذا تتبع تدفق المعلومات."
+  },
+  {
+    q: "35. Inventory levels are an example of:",
+    options: [
+      "A) Product Flow",
+      "B) Information Flow",
+      "C) Financial Flow",
+      "D) Manufacturing Flow"
+    ],
+    correct: 1,
+    whyWrong: [
+      "الإبلاغ عن مستويات المخزون هو نقل بيانات وليس نقل البضائع نفسها.",
+      "",
+      "مستويات المخزون ليست مدفوعات مالية.",
+      "لا يوجد تدفق رئيسي بهذا الاسم ضمن التدفقات الثلاثة."
+    ],
+    whyCorrect: "بيانات مستويات المخزون (Inventory levels) تُشارك بين الأطراف لمعرفة متى يجب إعادة الطلب، لذا فهي جزء من تدفق المعلومات (Information Flow)."
+  },
+  {
+    q: "36. Delivery information belongs to:",
+    options: [
+      "A) Information Flow",
+      "B) Product Flow",
+      "C) Financial Flow",
+      "D) Raw Material Flow"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "تتبع الشحنة ومعلومات التسليم هي بيانات وليست المنتج المادي نفسه.",
+      "ليست حركة أموال.",
+      "لا يوجد تدفق رئيسي بهذا المسمى."
+    ],
+    whyCorrect: "معلومات التوصيل ومواعيد الشحن (Delivery information) تندرج تحت تدفق المعلومات (Information Flow)."
+  },
+  {
+    q: "37. What does Financial Flow represent?",
+    options: [
+      "A) Physical movement of products",
+      "B) Movement of money through the supply chain",
+      "C) Movement of raw materials only",
+      "D) Movement of information only"
+    ],
+    correct: 1,
+    whyWrong: [
+      "هذا تعريف تدفق المنتجات.",
+      "",
+      "حركة المواد الخام تتبع تدفق المنتجات.",
+      "حركة البيانات تتبع تدفق المعلومات."
+    ],
+    whyCorrect: "التدفق المالي (Financial Flow) يمثل حركة الأموال والمدفوعات والفواتير (Movement of money) عبر سلسلة الإمداد."
+  },
+  {
+    q: "38. Which sequence represents the Financial Flow in the example?",
+    options: [
+      "A) Supplier → Manufacturer → Distributor → Retailer → Customer",
+      "B) Customer → Retailer → Distributor → Manufacturer → Supplier",
+      "C) Factory → Warehouse → Customer → Supplier",
+      "D) Supplier → Customer → Retailer → Manufacturer"
+    ],
+    correct: 1,
+    whyWrong: [
+      "هذا اتجاه تدفق المنتجات (من المورد إلى العميل) وليس الأموال.",
+      "",
+      "هذا تسلسل غير صحيح لحركة الأموال.",
+      "المورد لا يدفع للعميل."
+    ],
+    whyCorrect: "الأموال تتحرك في الاتجاه المعاكس للمنتجات: يدفع العميل للتاجر ← الموزع ← المصنّع ← المورد."
+  },
+  {
+    q: "39. Why is information important in a supply chain?",
+    options: [
+      "A) It helps coordinate supply chain activities",
+      "B) It eliminates all customers",
+      "C) It replaces transportation",
+      "D) It eliminates the need for suppliers"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "المعلومات تهدف لخدمة العملاء وليس التخلص منهم.",
+      "المعلومات لا تغني عن النقل الفعلي للبضائع.",
+      "لا يمكن الاستغناء عن الموردين في سلسلة الإمداد."
+    ],
+    whyCorrect: "المعلومات ضرورية لأنها تساعد على تنسيق ومواءمة جميع أنشطة سلسلة الإمداد (Coordinate supply chain activities) بكفاءة."
+  },
+  {
+    q: "40. If information about an order does not reach the supplier, what may happen?",
+    options: [
+      "A) The supplier may deliver too little",
+      "B) The product automatically becomes cheaper",
+      "C) The customer receives unlimited products",
+      "D) Transportation becomes unnecessary"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "نقص المعلومات يسبب مشاكل في الإمداد ولا يخفض السعر تلقائياً.",
+      "لن يحصل العميل على منتجات غير محدودة بسبب غياب الطلب.",
+      "النقل يظل ضرورياً دائماً."
+    ],
+    whyCorrect: "إذا لم تصل معلومات الطلب بدقة للمورد، فلن يعرف حجم الطلب الفعلي وقد يقوم بتوريد كمية أقل من المطلوب (Deliver too little)."
+  },
+  // --- DIVIDER 3 (After Q40) ---
+  { divider: true },
+  {
+    q: "41. What may happen if a supermarket runs out of stock?",
+    options: [
+      "A) Customers may not find the product",
+      "B) Production automatically increases",
+      "C) Suppliers disappear",
+      "D) Warehouses become unnecessary"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "نفاد المخزون في المتجر لا يزيد الإنتاج تلقائياً دون نقل المعلومات.",
+      "الموردون لا يختفون بسبب نفاد مخزون متجر.",
+      "المخازن تظل ضرورية لتخزين البضائع."
+    ],
+    whyCorrect: "عند نفاد المخزون (Out of stock) في السوبر ماركت، لن يجد العملاء المنتج المطلوب مما يؤدي لخسارة المبيعات ورضا العملاء."
+  },
+  {
+    q: "42. According to the chapter, good information leads to:",
+    options: [
+      "A) Better supply chain performance",
+      "B) Higher inventory in every situation",
+      "C) More transportation problems",
+      "D) Less customer satisfaction"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "المعلومات الجيدة تساعد على تقليل المخزون الزائد وليس زيادته.",
+      "المعلومات الجيدة تقلل مشاكل النقل وتنظمها.",
+      "المعلومات الجيدة تزيد من رضا العملاء ولا تقلله."
+    ],
+    whyCorrect: "توافر المعلومات الدقيقة وفي الوقت المناسب يؤدي إلى تحسين أداء سلسلة الإمداد بالكامل (Better supply chain performance)."
+  },
+  {
+    q: "43. Which of the following is a customer expectation mentioned in the chapter?",
+    options: [
+      "A) Faster delivery",
+      "B) Longer waiting times",
+      "C) Higher prices",
+      "D) Less flexibility"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "العملاء يريدون تقليل وقت الانتظار وليس زيادته.",
+      "العملاء يبحثون عن أسعار تنافسية وعادلة وليس أسعاراً أعلى.",
+      "العملاء يتوقعون مرونة أكبر في الخدمة والطلبات."
+    ],
+    whyCorrect: "التوصيل الأسرع (Faster delivery) هو أحد أبرز توقعات العملاء الحديثة التي ذُكرت في الفصل."
+  },
+  {
+    q: "44. Companies need Supply Chain Management to help:",
+    options: [
+      "A) Reduce costs",
+      "B) Increase unnecessary inventory",
+      "C) Slow down customer response",
+      "D) Reduce coordination"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "إدارة سلسلة الإمداد تهدف لتقليل المخزون غير الضروري.",
+      "تهدف لتسريع الاستجابة للعملاء وليس إبطاءها.",
+      "تهدف لزيادة التنسيق وليس تقليله."
+    ],
+    whyCorrect: "تحتاج الشركات إلى إدارة سلسلة الإمداد للمساعدة في خفض التكاليف (Reduce costs) وتحسين الكفاءة."
+  },
+  {
+    q: "45. Which factor has increased the importance of SCM?",
+    options: [
+      "A) Global competition",
+      "B) Fewer customer expectations",
+      "C) Longer product life cycles only",
+      "D) Reduced communication"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "توقعات العملاء زادت ولم تقل.",
+      "دورة حياة المنتجات أصبحت أقصر وتحتاج لسرعة استجابة.",
+      "الاتصالات تطورت وزادت ولم تقل."
+    ],
+    whyCorrect: "المنافسة العالمية (Global competition) زادت من أهمية إدارة سلسلة الإمداد لكي تتمكن الشركات من المنافسة في السوق."
+  },
+  {
+    q: "46. What is identified as the main objective of Supply Chain Management?",
+    options: [
+      "A) Customer Satisfaction",
+      "B) Increasing inventory",
+      "C) Increasing transportation time",
+      "D) Increasing the number of warehouses"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "زيادة المخزون ترفع التكلفة وليست هدفاً رئيسياً.",
+      "زيادة وقت النقل أمر سلبي يجب تجنبه.",
+      "زيادة عدد المخازن ليس هدفاً بحد ذاته بل وسيلة تُقيَّم حسب التكلفة والخدمة."
+    ],
+    whyCorrect: "الهدف الرئيسي والأسمى لإدارة سلسلة الإمداد هو تحقيق رضا العملاء (Customer Satisfaction)."
+  },
+  {
+    q: "47. Which of the following is part of achieving customer satisfaction?",
+    options: [
+      "A) The right product at the right time",
+      "B) The wrong product at the right cost",
+      "C) The right product at the wrong place",
+      "D) The wrong quantity at the wrong time"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "تقديم منتج خاطئ لا يحقق رضا العميل مهما كانت تكلفته.",
+      "توصيل المنتج لمكان خاطئ يفشل عملية التوزيع.",
+      "كمية خاطئة ووقت خاطئ يؤديان لاستياء العميل."
+    ],
+    whyCorrect: "تحقيق رضا العميل يتطلب توفير المنتج الصحيح في الوقت الصحيح (The right product at the right time) وبالمكان والكمية والتكلفة المناسبة."
+  },
+  {
+    q: "48. Which level of Supply Chain decision-making involves long-term decisions?",
+    options: [
+      "A) Operational level",
+      "B) Tactical level",
+      "C) Strategic level",
+      "D) Daily level"
+    ],
+    correct: 2,
+    whyWrong: [
+      "المستوى التشغيلي (Operational) يختص بالقرارات اليومية وقصيرة الأجل.",
+      "المستوى التكتيكي (Tactical) يختص بالقرارات متوسطة الأجل (من ربع سنة إلى سنة).",
+      "",
+      "المستوى اليومي هو نفسه المستوى التشغيلي قصير الأجل."
+    ],
+    whyCorrect: "المستوى الاستراتيجي (Strategic level) يختص بالقرارات طويلة الأجل (Long-term decisions) مثل مواقع المصانع والمخازن."
+  },
+  {
+    q: "49. Which of the following is an operational decision?",
+    options: [
+      "A) Where should we build a factory?",
+      "B) Which truck should be used?",
+      "C) Where should warehouses be located?",
+      "D) Should we make or buy a component?"
+    ],
+    correct: 1,
+    whyWrong: [
+      "تحديد موقع بناء المصنع هو قرار استراتيجي طويل الأجل.",
+      "",
+      "تحديد مواقع المخازن هو قرار استراتيجي طويل الأجل.",
+      "قرار التصنيع الداخلي أو الشراء (Make or buy) هو قرار استراتيجي."
+    ],
+    whyCorrect: "اختيار الشاحنة التي ستُستخدم في التوصيل اليومي (Which truck should be used?) هو قرار تشغيلي (Operational decision) قصير الأجل."
+  },
+  {
+    q: "50. Which sequence correctly represents the three Supply Chain decision phases?",
+    options: [
+      "A) Operation → Planning → Design/Strategy",
+      "B) Design/Strategy → Planning → Operation",
+      "C) Planning → Operation → Design/Strategy",
+      "D) Manufacturing → Distribution → Supply"
+    ],
+    correct: 1,
+    whyWrong: [
+      "هذا الترتيب معكوس (يبدأ بالتنفيذ اليومي قبل التخطيط والاستراتيجية).",
+      "",
+      "التخطيط يأتي بعد وضع الاستراتيجية وليس قبلها.",
+      "هذه أجزاء السلسلة المادية وليست مراحل اتخاذ القرار."
+    ],
+    whyCorrect: "تبدأ مراحل القرارات في سلسلة الإمداد بالتصميم/الاستراتيجية (طويلة الأجل) ثم التخطيط (متوسطة الأجل) ثم التشغيل (يومية)."
+  },
+
+  // ================= SECTION 2: Distribution (1 - 25) =================
+  { sectionGap: true },
+  {
+    q: "1. What is distribution?",
+    options: [
+      "A. The process of designing products",
+      "B. The movement and storage of products from production to the customer",
+      "C. The process of manufacturing raw materials",
+      "D. The process of advertising products"
+    ],
+    correct: 1,
+    whyWrong: [
+      "تصميم المنتجات يسبق الإنتاج ولا يمثل التوزيع.",
+      "",
+      "تصنيع المواد الخام هو مرحلة الإنتاج (Manufacturing).",
+      "الإعلان عن المنتجات هو نشاط تسويقي."
+    ],
+    whyCorrect: "التوزيع (Distribution) هو عملية تحريك وتخزين المنتجات من مرحلة الإنتاج وحتى وصولها إلى العميل."
+  },
+  {
+    q: "2. Which of the following is a major factor affected by distribution?",
+    options: [
+      "A. Product color",
+      "B. Brand name",
+      "C. Customer satisfaction",
+      "D. Product shape"
+    ],
+    correct: 2,
+    whyWrong: [
+      "لون المنتج يتحدد أثناء التصميم والتصنيع.",
+      "اسم العلامة التجارية يتحدد في استراتيجية التسويق.",
+      "",
+      "شكل المنتج يرتبط بالتصميم الهندسي."
+    ],
+    whyCorrect: "التوزيع يؤثر بشكل مباشر ورئيسي على رضا العملاء (Customer satisfaction) وتكاليف سلسلة الإمداد."
+  },
+  {
+    q: "3. Which of the following is a distribution cost?",
+    options: [
+      "A. Transportation cost",
+      "B. Advertising cost",
+      "C. Design cost",
+      "D. Research cost"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "تكلفة الإعلان هي تكلفة تسويقية.",
+      "تكلفة التصميم تتبع تطوير المنتج.",
+      "تكلفة الأبحاث تتبع البحث والتطوير (R&D)."
+    ],
+    whyCorrect: "تكلفة النقل (Transportation cost) هي أحد المكونات الأساسية لتكاليف التوزيع."
+  },
+  {
+    q: "4. What does delivery speed refer to?",
+    options: [
+      "A. The speed of manufacturing products",
+      "B. How quickly customers receive their products",
+      "C. The speed of designing packaging",
+      "D. How quickly employees complete reports"
+    ],
+    correct: 1,
+    whyWrong: [
+      "سرعة التصنيع تتعلق بالإنتاج داخل المصنع.",
+      "",
+      "سرعة تصميم التغليف لا علاقة لها بسرعة التوصيل.",
+      "إنجاز التقارير عمل إداري داخلي."
+    ],
+    whyCorrect: "سرعة التوصيل (Delivery speed) تشير إلى مدى سرعة استلام العملاء لمنتجاتهم بعد طلبها."
+  },
+  {
+    q: "5. What is the main purpose of customer satisfaction in distribution?",
+    options: [
+      "A. To increase warehouse size",
+      "B. To reduce product variety",
+      "C. To eliminate transportation",
+      "D. To ensure products arrive on time and in the required quantities"
+    ],
+    correct: 3,
+    whyWrong: [
+      "زيادة حجم المخازن ليست هدفاً لرضا العميل.",
+      "تقليل تنوع المنتجات قد يضر برضا العميل.",
+      "لا يمكن إلغاء النقل في التوزيع.",
+      ""
+    ],
+    whyCorrect: "الهدف الأساسي لرضا العملاء في التوزيع هو ضمان وصول المنتجات في الوقت المحدد وبالكميات المطلوبة."
+  },
+  {
+    q: "6. Which distribution channel involves delivering products directly from the factory to the customer?",
+    options: [
+      "A. Factory → Warehouse → Customer",
+      "B. Factory → Distributor → Customer",
+      "C. Factory → Customer",
+      "D. Factory → Retailer → Distributor"
+    ],
+    correct: 2,
+    whyWrong: [
+      "هذه القناة تتضمن مخزناً وسيطاً.",
+      "هذه القناة تتضمن موزعاً وسيطاً.",
+      "",
+      "هذا تسلسل غير منطقي حيث يسبق المتجر الموزع."
+    ],
+    whyCorrect: "القناة المباشرة من المصنع إلى العميل (Factory → Customer) لا تتضمن أي وسطاء أو مخازن إضافية."
+  },
+  {
+    q: "7. A cement factory supplies a large construction project directly. Which distribution channel is used?",
+    options: [
+      "A. Factory → Customer",
+      "B. Factory → Distributor → Customer",
+      "C. Factory → Warehouse → Customer",
+      "D. Warehouse → Distributor → Customer"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "المثال يذكر أن المصنع يورد للمشروع مباشرة دون موزع.",
+      "المثال يذكر التوريد المباشر دون المرور بمخزن وسيط.",
+      "لا يبدأ التوريد هنا من المخزن أو الموزع."
+    ],
+    whyCorrect: "توريد مصنع الأسمنت لمشروع إنشاءات كبير مباشرة يمثل قناة (Factory → Customer)."
+  },
+  {
+    q: "8. Which distribution channel includes a distributor between the factory and the customer?",
+    options: [
+      "A. Factory → Customer",
+      "B. Factory → Distributor → Customer",
+      "C. Factory → Warehouse → Customer",
+      "D. Customer → Factory"
+    ],
+    correct: 1,
+    whyWrong: [
+      "هذه قناة مباشرة بدون موزع.",
+      "",
+      "الوسيط هنا هو المخزن وليس الموزع.",
+      "هذا اتجاه معكوس."
+    ],
+    whyCorrect: "القناة (Factory → Distributor → Customer) تتضمن وجود موزع كوسيط بين المصنع والعميل."
+  },
+  {
+    q: "9. A paint manufacturer sells its products through local distributors. Which channel does this represent?",
+    options: [
+      "A. Factory → Customer",
+      "B. Factory → Warehouse → Customer",
+      "C. Customer → Distributor → Factory",
+      "D. Factory → Distributor → Customer"
+    ],
+    correct: 3,
+    whyWrong: [
+      "البيع يتم عبر موزعين محليين وليس مباشرة.",
+      "الوسيط المذكور هو الموزعون المحليون وليس المخزن.",
+      "الترتيب معكوس.",
+      ""
+    ],
+    whyCorrect: "بيع مصنع الدهانات لمنتجاته عبر موزعين محليين يمثل قناة (Factory → Distributor → Customer)."
+  },
+  {
+    q: "10. Which distribution channel includes a warehouse between the factory and the customer?",
+    options: [
+      "A. Factory → Customer",
+      "B. Distributor → Factory → Customer",
+      "C. Factory → Warehouse → Customer",
+      "D. Customer → Warehouse → Factory"
+    ],
+    correct: 2,
+    whyWrong: [
+      "لا يوجد مخزن في هذه القناة.",
+      "الموزع لا يسبق المصنع.",
+      "",
+      "الترتيب معكوس."
+    ],
+    whyCorrect: "القناة (Factory → Warehouse → Customer) تضع المخزن كحلقة وصل بين المصنع والعميل."
+  },
+  {
+    q: "11. Why might a pharmaceutical company use regional warehouses?",
+    options: [
+      "A. To supply pharmacies more efficiently",
+      "B. To eliminate the need for customers",
+      "C. To stop product distribution",
+      "D. To increase product manufacturing time"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "الشركة تحتاج العملاء ولا تسعى لإلغائهم.",
+      "المخازن تسهل التوزيع ولا توقفه.",
+      "المخازن لا تزيد وقت التصنيع."
+    ],
+    whyCorrect: "تستخدم شركات الأدوية المخازن الإقليمية لتزويد الصيدليات بسرعة وكفاءة أكبر (Supply pharmacies more efficiently)."
+  },
+  {
+    q: "12. What is distribution network design mainly concerned with?",
+    options: [
+      "A. Choosing product colors",
+      "B. Deciding the number and locations of facilities and how products are distributed",
+      "C. Designing advertisements",
+      "D. Selecting company logos"
+    ],
+    correct: 1,
+    whyWrong: [
+      "ألوان المنتجات لا علاقة لها بشبكة التوزيع.",
+      "",
+      "تصميم الإعلانات يخص التسويق.",
+      "اختيار الشعار يخص الهوية البصرية."
+    ],
+    whyCorrect: "تصميم شبكة التوزيع يهتم بتحديد عدد ومواقع المنشآت (المصانع والمخازن) وكيفية توزيع المنتجات."
+  },
+  {
+    q: "13. Which decision is part of distribution network design?",
+    options: [
+      "A. Choosing a product's brand name",
+      "B. Selecting the color of packaging",
+      "C. Designing promotional posters",
+      "D. Deciding how many factories and warehouses are required"
+    ],
+    correct: 3,
+    whyWrong: [
+      "اسم العلامة التجارية قرار تسويقي.",
+      "لون التغليف قرار تصميمي/تسويقي.",
+      "الملصقات الترويجية قرار إعلاني.",
+      ""
+    ],
+    whyCorrect: "تحديد عدد المصانع والمخازن المطلوبة هو قرار أساسي في تصميم شبكة التوزيع."
+  },
+  {
+    q: "14. What is the main objective of distribution network design?",
+    options: [
+      "A. To maximize the number of warehouses regardless of cost",
+      "B. To eliminate customer service",
+      "C. To meet customer demand at the lowest reasonable total cost while maintaining acceptable customer service",
+      "D. To minimize delivery speed"
+    ],
+    correct: 2,
+    whyWrong: [
+      "زيادة المخازن دون النظر للتكلفة يسبب خسائر كبيرة.",
+      "خدمة العملاء عنصر أساسي يجب الحفاظ عليه وليس إلغاؤه.",
+      "",
+      "تقليل سرعة التوصيل يضر برضا العملاء."
+    ],
+    whyCorrect: "الهدف الرئيسي هو تلبية طلب العملاء بأقل تكلفة إجمالية معقولة مع الحفاظ على مستوى مقبول من خدمة العملاء."
+  },
+  {
+    q: "15. Which of the following is a facility-related decision in distribution network design?",
+    options: [
+      "A. Where facilities should be located",
+      "B. Which font should be used in advertisements",
+      "C. What color products should have",
+      "D. How products should be illustrated"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "نوع الخط في الإعلانات يخص التصميم الجرافيكي.",
+      "لون المنتج يخص التصميم.",
+      "رسم المنتجات يخص التسويق."
+    ],
+    whyCorrect: "تحديد أماكن إقامة المنشآت والمخازن (Where facilities should be located) هو قرار رئيسي متعلق بالمنشآت."
+  },
+  {
+    q: "16. What does inventory cost represent?",
+    options: [
+      "A. The cost of designing products",
+      "B. The cost of storing materials and products",
+      "C. The cost of advertising products",
+      "D. The cost of training designers"
+    ],
+    correct: 1,
+    whyWrong: [
+      "تصميم المنتجات يخص التطوير.",
+      "",
+      "الإعلانات تتبع التسويق.",
+      "تدريب المصممين يتبع الموارد البشرية."
+    ],
+    whyCorrect: "تكلفة المخزون (Inventory cost) تمثل تكلفة الاحتفاظ وتخزين المواد والمنتجات."
+  },
+  {
+    q: "17. Which of the following is an example of inventory cost?",
+    options: [
+      "A. Designing a product label",
+      "B. Printing a brochure",
+      "C. Creating a company logo",
+      "D. Storing bags of cement or packaged medicines"
+    ],
+    correct: 3,
+    whyWrong: [
+      "تصميم ملصق المنتج تكلفة تصميم.",
+      "طباعة الكتيبات تكلفة تسويقية.",
+      "إنشاء شعار الشركة تكلفة هوية تجارية.",
+      ""
+    ],
+    whyCorrect: "تخزين أكياس الأسمنت أو الأدوية المعبأة (Storing bags of cement or packaged medicines) هو مثال واضح على تكلفة المخزون."
+  },
+  {
+    q: "18. What does transportation cost refer to?",
+    options: [
+      "A. The cost of storing products in warehouses",
+      "B. The cost of managing inventory software",
+      "C. The cost of moving products",
+      "D. The cost of designing packaging"
+    ],
+    correct: 2,
+    whyWrong: [
+      "هذا تعريف تكلفة المخزون/المنشآت.",
+      "هذا تعريف تكلفة المعلومات.",
+      "",
+      "هذه تكلفة التغليف والتصميم."
+    ],
+    whyCorrect: "تكلفة النقل (Transportation cost) تشير إلى تكلفة تحريك ونقل المنتجات بين المواقع."
+  },
+  {
+    q: "19. Facility and handling cost includes the cost of:",
+    options: [
+      "A. Operating warehouses and handling goods",
+      "B. Advertising products on television",
+      "C. Designing product logos",
+      "D. Conducting market surveys"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "الإعلان التلفزيوني تكلفة تسويقية.",
+      "تصميم الشعارات تكلفة تصميم.",
+      "استطلاعات السوق تكلفة أبحاث تسويقية."
+    ],
+    whyCorrect: "تكلفة المنشآت والمناولة تشمل تكاليف تشغيل المخازن ومناولة البضائع داخلها (Operating warehouses and handling goods)."
+  },
+  {
+    q: "20. What does information cost include in distribution networks?",
+    options: [
+      "A. The cost of raw materials only",
+      "B. The cost of systems used to manage supply chain activities",
+      "C. The cost of building customer homes",
+      "D. The cost of product decoration"
+    ],
+    correct: 1,
+    whyWrong: [
+      "المواد الخام تتبع تكاليف التوريد والإنتاج.",
+      "",
+      "لا علاقة له ببناء منازل العملاء.",
+      "تزيين المنتجات لا يمثل تكلفة معلومات."
+    ],
+    whyCorrect: "تكلفة المعلومات تشمل تكلفة الأنظمة والبرامج المستخدمة لإدارة أنشطة سلسلة الإمداد."
+  },
+  {
+    q: "21. Which system is an example of a system associated with information cost?",
+    options: [
+      "A. Painting equipment",
+      "B. Packaging scissors",
+      "C. Manual drawing tools",
+      "D. Inventory software and order-tracking systems"
+    ],
+    correct: 3,
+    whyWrong: [
+      "معدات الطلاء أدوات تصنيع.",
+      "مقصات التغليف أدوات يدوية.",
+      "أدوات الرسم اليدوي ليست أنظمة معلومات.",
+      ""
+    ],
+    whyCorrect: "برامج إدارة المخزون وأنظمة تتبع الطلبات (Inventory software and order-tracking systems) هي أمثلة مباشرة لأنظمة المعلومات."
+  },
+  {
+    q: "22. In the bottled-water industrial case, what happens to demand during summer?",
+    options: [
+      "A. Demand decreases to zero",
+      "B. Demand remains unchanged in all cases",
+      "C. Demand increases",
+      "D. Demand is eliminated"
+    ],
+    correct: 2,
+    whyWrong: [
+      "الطلب على المياه لا ينخفض للصفر في الصيف بل العكس.",
+      "الطلب يتغير موسمياً ولا يظل ثابتاً.",
+      "",
+      "الطلب لا يختفي في الصيف."
+    ],
+    whyCorrect: "في حالة مصانع المياه المعبأة، يزداد الطلب بشكل ملحوظ خلال فصل الصيف (Demand increases)."
+  },
+  {
+    q: "23. What is one advantage of using one central warehouse?",
+    options: [
+      "A. Lower storage costs",
+      "B. Higher inventory costs in every case",
+      "C. Faster delivery to every customer in all circumstances",
+      "D. Elimination of transportation costs"
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "المخزن المركزي يقلل من إجمالي المخزون الاحتياطي ولا يرفعه.",
+      "المخزن المركزي قد يكون بعيداً عن بعض العملاء مما يبطئ التوصيل لهم.",
+      "تكاليف النقل لا تختفي بل قد تزيد للمسافات البعيدة."
+    ],
+    whyCorrect: "من مميزات استخدام مخزن مركزي واحد انخفاض تكاليف التخزين والمنشآت (Lower storage costs) مقارنة بتعدد المخازن."
+  },
+  {
+    q: "24. What is a possible disadvantage of using several regional warehouses?",
+    options: [
+      "A. Products cannot be stored",
+      "B. Higher facility and inventory costs",
+      "C. Customers cannot receive products",
+      "D. Distribution becomes unnecessary"
+    ],
+    correct: 1,
+    whyWrong: [
+      "المنتجات تُخزن بشكل طبيعي في المخازن الإقليمية.",
+      "",
+      "العملاء يستلمون منتجاتهم بشكل أسرع غالباً.",
+      "التوزيع يظل ضرورياً."
+    ],
+    whyCorrect: "من عيوب استخدام عدة مخازن إقليمية ارتفاع تكاليف المنشآت والمخزون (Higher facility and inventory costs) لتعدد المواقع."
+  },
+  {
+    q: "25. Which of the following is a factor affecting customer service in distribution?",
+    options: [
+      "A. Product color",
+      "B. Company logo design",
+      "C. Office decoration",
+      "D. Order visibility"
+    ],
+    correct: 3,
+    whyWrong: [
+      "لون المنتج لا يتعلق بخدمة التوزيع.",
+      "تصميم الشعار يخص الهوية البصرية.",
+      "ديكور المكاتب لا يؤثر على خدمة العملاء في التوزيع.",
+      ""
+    ],
+    whyCorrect: "إمكانية تتبع الطلب ومعرفة حالته (Order visibility) هي أحد العوامل المؤثرة في مستوى خدمة العملاء بالتوزيع."
+  },
+
+  // ================= SECTION 3: Barcode Technology (1 - 25) =================
+  { sectionGap: true },
+  {
+    q: "1. Why is barcode technology important in supply chain management?",
+    options: [
+      "A. It changes the color of products.",
+      "B. It connects physical products with digital information.",
+      "C. It replaces all warehouse employees.",
+      "D. It eliminates the need for databases."
+    ],
+    correct: 1,
+    whyWrong: [
+      "الباركود لا يغير لون المنتجات.",
+      "",
+      "الباركود يساعد الموظفين ولا يستبدلهم بالكامل.",
+      "الباركود يعتمد أصلاً على قواعد البيانات ولا يلغيها."
+    ],
+    whyCorrect: "أهمية الباركود تكمن في أنه يربط المنتجات المادية بالمعلومات الرقمية (Connects physical products with digital information) في النظام."
+  },
+  {
+    q: "2. What is a barcode?",
+    options: [
+      "A. A visual representation of information that can be read by a scanner.",
+      "B. A document used only for financial reports.",
+      "C. A type of transportation vehicle.",
+      "D. A system for manufacturing products."
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "الباركود ليس مستنداً للتقارير المالية.",
+      "الباركود ليس وسيلة نقل.",
+      "الباركود أداة تعريف وتتبع وليس نظام تصنيع."
+    ],
+    whyCorrect: "الباركود هو تمثيل بصري للمعلومات (Visual representation of information) يمكن قراءته بواسطة الماسح الضوئي (Scanner)."
+  },
+  {
+    q: "3. What does a barcode commonly represent?",
+    options: [
+      "A. A complete product description.",
+      "B. The product's physical weight only.",
+      "C. An identification number.",
+      "D. The customer's address only."
+    ],
+    correct: 2,
+    whyWrong: [
+      "الوصف الكامل يُخزن في قاعدة البيانات وليس داخل خطوط الباركود التقليدي.",
+      "الباركود لا يمثل الوزن فقط.",
+      "",
+      "الباركود يخص تعريف المنتج وليس عنوان العميل."
+    ],
+    whyCorrect: "يمثل الباركود عادةً رقم تعريف فريد (Identification number) يُستخدم لاستدعاء بيانات المنتج من النظام."
+  },
+  {
+    q: "4. What happens when a barcode scanner reads a barcode?",
+    options: [
+      "A. The product is automatically manufactured.",
+      "B. The barcode changes its printed shape.",
+      "C. The warehouse is closed.",
+      "D. The system uses the identification number to find product information in a database."
+    ],
+    correct: 3,
+    whyWrong: [
+      "قراءة الباركود لا تصنع المنتج.",
+      "الباركود المطبوع لا يتغير شكله.",
+      "لا علاقة له بإغلاق المخزن.",
+      ""
+    ],
+    whyCorrect: "عند قراءة الباركود، يستخدم النظام رقم التعريف للبحث عن معلومات المنتج في قاعدة البيانات (Database)."
+  },
+  {
+    q: "5. Which of the following can be stored in a company's product information system?",
+    options: [
+      "A. Product color only.",
+      "B. Product name, price, stock, and location.",
+      "C. Employee personal preferences only.",
+      "D. Advertising slogans only."
+    ],
+    correct: 1,
+    whyWrong: [
+      "النظام يخزن بيانات شاملة وليس اللون فقط.",
+      "",
+      "تفضيلات الموظفين الشخصية لا تُخزن في نظام معلومات المنتجات.",
+      "الشعارات الإعلانية ليست البيانات الأساسية لنظام المنتجات."
+    ],
+    whyCorrect: "يخزن نظام معلومات المنتجات بيانات مثل اسم المنتج، السعر، الكمية المتوفرة في المخزون، وموقعه (Product name, price, stock, and location)."
+  },
+  {
+    q: "6. What does SKU stand for?",
+    options: [
+      "A. Stock Keeping Unit.",
+      "B. Supply Knowledge Utility.",
+      "C. Standard Kitchen Unit.",
+      "D. Shipping Key Update."
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "اختصار غير صحيح.",
+      "اختصار غير صحيح.",
+      "اختصار غير صحيح."
+    ],
+    whyCorrect: "SKU هو اختصار لوحدة حفظ المخزون (Stock Keeping Unit)، وهو كود فريد لتمييز كل صنف في المخزن."
+  },
+  {
+    q: "7. In the lecture example, how many units of the product are in stock?",
+    options: [
+      "A. 100 units.",
+      "B. 150 units.",
+      "C. 250 units.",
+      "D. 500 units."
+    ],
+    correct: 2,
+    whyWrong: [
+      "العدد المذكور في مثال المحاضرة ليس 100 وحدة.",
+      "العدد المذكور في مثال المحاضرة ليس 150 وحدة.",
+      "",
+      "العدد المذكور في مثال المحاضرة ليس 500 وحدة."
+    ],
+    whyCorrect: "وفقاً لمثال المحاضرة لبيانات المنتج في النظام، الكمية المتوفرة في المخزون هي 250 وحدة (250 units)."
+  },
+  {
+    q: "8. According to the lecture example, where is the product stored?",
+    options: [
+      "A. Aisle 1 – Shelf 2.",
+      "B. Aisle 2 – Shelf 3.",
+      "C. Aisle 5 – Shelf 3.",
+      "D. Aisle 3 – Shelf 5."
+    ],
+    correct: 2,
+    whyWrong: [
+      "هذا الموقع غير مطابق لمثال المحاضرة.",
+      "هذا الموقع غير مطابق لمثال المحاضرة.",
+      "",
+      "الأرقام معكوسة (الصحيح ممر 5 رف 3 وليس ممر 3 رف 5)."
+    ],
+    whyCorrect: "بحسب مثال المحاضرة، موقع تخزين المنتج هو الممر 5 – الرف 3 (Aisle 5 – Shelf 3)."
+  },
+  {
+    q: "9. What is a common mistake people make about barcodes?",
+    options: [
+      "A. They think barcodes are used in warehouses.",
+      "B. They think a barcode is simply a group of black lines.",
+      "C. They think barcodes can be scanned.",
+      "D. They think barcodes are connected to products."
+    ],
+    correct: 1,
+    whyWrong: [
+      "الباركود يُستخدم بالفعل في المخازن وهذه حقيقة وليست خطأ.",
+      "",
+      "إمكانية مسح الباركود هي وظيفته الأساسية وليست خطأ.",
+      "ارتباط الباركود بالمنتجات حقيقة صحيحة."
+    ],
+    whyCorrect: "الخطأ الشائع هو اعتقاد الناس أن الباركود مجرد مجموعة من الخطوط السوداء (Simply a group of black lines)، متجاهلين النظام المعلوماتي المتكامل خلفه."
+  },
+  {
+    q: "10. What gives barcode technology its real value?",
+    options: [
+      "A. The color of the printed lines.",
+      "B. The size of the barcode label.",
+      "C. Connecting the barcode to an information system.",
+      "D. The material used to print the label."
+    ],
+    correct: 2,
+    whyWrong: [
+      "لون الخطوط مجرد وسيلة تباين بصري للقارئ.",
+      "حجم الملصق ليس مصدر القيمة الإدارية.",
+      "",
+      "خامة الملصق لا تعطي القيمة المعلوماتية للنظام."
+    ],
+    whyCorrect: "القيمة الحقيقية للباركود تأتي من ربطه بنظام معلومات (Connecting the barcode to an information system) لتحديث البيانات وتتبع العمليات."
+  },
+  {
+    q: "11. What is the role of a barcode scanner?",
+    options: [
+      "A. To read the barcode and send its code to the system.",
+      "B. To manufacture the product.",
+      "C. To design product packaging.",
+      "D. To transport goods between warehouses."
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "الماسح الضوئي لا يقوم بالتصنيع.",
+      "الماسح الضوئي لا يصمم التغليف.",
+      "الماسح الضوئي لا ينقل البضائع."
+    ],
+    whyCorrect: "دور قارئ الباركود (Scanner) هو قراءة الرمز البصري وإرسال الكود الخاص به إلى النظام."
+  },
+  {
+    q: "12. What is the role of a database in a barcode system?",
+    options: [
+      "A. To print labels without information.",
+      "B. To move products between facilities.",
+      "C. To replace the barcode scanner.",
+      "D. To retrieve the corresponding product information using the identification code."
+    ],
+    correct: 3,
+    whyWrong: [
+      "الطباعة ليست وظيفة قاعدة البيانات.",
+      "نقل المنتجات وظيفة النقل والمناولة.",
+      "قاعدة البيانات تتكامل مع الماسح الضوئي ولا تستبدله.",
+      ""
+    ],
+    whyCorrect: "دور قاعدة البيانات (Database) هو تخزين واسترجاع معلومات المنتج المطابقة لرقم التعريف الذي تم مسحه."
+  },
+  {
+    q: "13. Which of the following is an example of a Warehouse Management System?",
+    options: [
+      "A. QR.",
+      "B. WMS.",
+      "C. UPC.",
+      "D. SKU."
+    ],
+    correct: 1,
+    whyWrong: [
+      "QR هو نوع من أنواع الباركود ثنائي الأبعاد.",
+      "",
+      "UPC هو معيار باركود عالمي للمنتجات.",
+      "SKU هو كود تعريف الصنف في المخزون."
+    ],
+    whyCorrect: "WMS هو الاختصار المباشر لنظام إدارة المخازن (Warehouse Management System)."
+  },
+  {
+    q: "14. What does ERP stand for?",
+    options: [
+      "A. Electronic Retail Product.",
+      "B. External Resource Package.",
+      "C. Enterprise Resource Planning.",
+      "D. Efficient Retail Process."
+    ],
+    correct: 2,
+    whyWrong: [
+      "اختصار غير صحيح.",
+      "اختصار غير صحيح.",
+      "",
+      "اختصار غير صحيح."
+    ],
+    whyCorrect: "ERP هو اختصار لتخطيط موارد المؤسسة (Enterprise Resource Planning)."
+  },
+  {
+    q: "15. Why are barcodes alone insufficient to manage a warehouse?",
+    options: [
+      "A. They must be connected to software and information systems to support warehouse operations.",
+      "B. They cannot be printed on products.",
+      "C. They always contain incorrect information.",
+      "D. They are used only for decorative purposes."
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "يمكن طباعة الباركود بسهولة على المنتجات.",
+      "الباركود دقيق جداً ولا يحتوي على معلومات خاطئة دائماً.",
+      "الباركود أداة وظيفية وليست للزينة."
+    ],
+    whyCorrect: "الباركود وحده مجرد ملصق تعريف، ويجب ربطه بالبرمجيات وأنظمة المعلومات لدعم عمليات المخزن وإدارتها."
+  },
+  {
+    q: "16. Which of the following is a system mentioned in the lecture that can use barcode information?",
+    options: [
+      "A. Graphic design software only.",
+      "B. Video editing software.",
+      "C. Music production software.",
+      "D. Inventory Management System."
+    ],
+    correct: 3,
+    whyWrong: [
+      "برامج التصميم الجرافيكي لا تدير المخزون.",
+      "برامج تعديل الفيديو لا علاقة لها بسلسلة الإمداد.",
+      "برامج الصوتيات لا علاقة لها بالمخازن.",
+      ""
+    ],
+    whyCorrect: "نظام إدارة المخزون (Inventory Management System) هو من الأنظمة الأساسية التي تستفيد من بيانات الباركود."
+  },
+  {
+    q: "17. In the lecture's warehouse example, how many boxes are included in the shipment?",
+    options: [
+      "A. 50 boxes.",
+      "B. 100 boxes.",
+      "C. 200 boxes.",
+      "D. 500 boxes."
+    ],
+    correct: 2,
+    whyWrong: [
+      "العدد في مثال الشحنة بالمحاضرة ليس 50 صندوقاً.",
+      "العدد في مثال الشحنة بالمحاضرة ليس 100 صندوق.",
+      "",
+      "العدد في مثال الشحنة بالمحاضرة ليس 500 صندوق."
+    ],
+    whyCorrect: "في مثال استلام الشحنة بالمخزن في المحاضرة، تتكون الشحنة من 200 صندوق (200 boxes)."
+  },
+  {
+    q: "18. What does the warehouse employee use to read the barcode on each box?",
+    options: [
+      "A. A printer.",
+      "B. A calculator.",
+      "C. A scanner.",
+      "D. A digital camera used only for photography."
+    ],
+    correct: 2,
+    whyWrong: [
+      "الطابعة تُستخدم لطباعة الملصقات وليس لقراءتها.",
+      "الآلة الحاسبة للحسابات اليدوية.",
+      "",
+      "الكاميرا الفوتوغرافية العادية ليست أداة المسح القياسية في المخزن."
+    ],
+    whyCorrect: "يستخدم موظف المخزن الماسح الضوئي (Scanner) لقراءة الباركود الموجود على كل صندوق."
+  },
+  {
+    q: "19. What happens after the barcode is decoded?",
+    options: [
+      "A. The corresponding product information is retrieved.",
+      "B. The product is automatically redesigned.",
+      "C. The shipment is immediately destroyed.",
+      "D. The barcode becomes a new product."
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "فك تشفير الباركود لا يعيد تصميم المنتج.",
+      "لا يتم إتلاف الشحنة.",
+      "الباركود لا يتحول لمنتج جديد."
+    ],
+    whyCorrect: "بعد فك تشفير الباركود (Decoded)، يتم استرجاع معلومات المنتج المطابقة له من النظام."
+  },
+  {
+    q: "20. What does converting a physical event into a digital transaction mean in a barcode system?",
+    options: [
+      "A. Changing the physical dimensions of a product.",
+      "B. Replacing the warehouse with a computer.",
+      "C. Printing the same barcode several times.",
+      "D. Recording product movement or arrival in the company's information system."
+    ],
+    correct: 3,
+    whyWrong: [
+      "الأبعاد المادية للمنتج لا تتغير.",
+      "الكمبيوتر يدير المخزن ولا يلغي وجوده المادي.",
+      "تكرار الطباعة لا يمثل تسجيلاً لحركة البضائع.",
+      ""
+    ],
+    whyCorrect: "تحويل الحدث المادي إلى معاملة رقمية يعني تسجيل حركة أو وصول المنتج فوراً في نظام معلومات الشركة."
+  },
+  {
+    q: "21. Which device can warehouse employees use to scan products and receive instructions?",
+    options: [
+      "A. A desktop printer only.",
+      "B. A handheld device.",
+      "C. A projector.",
+      "D. A photocopier."
+    ],
+    correct: 1,
+    whyWrong: [
+      "الطابعة المكتبية ثابتة وتطبع الورق فقط.",
+      "",
+      "جهاز العرض (Projector) للعرض المرئي فقط.",
+      "آلة التصوير لنسخ المستندات."
+    ],
+    whyCorrect: "يستخدم موظفو المخازن الأجهزة المحمولة باليد (Handheld device) لمسح المنتجات واستقبال تعليمات التخزين أو التحضير."
+  },
+  {
+    q: "22. What is the role of the network in a barcode system?",
+    options: [
+      "A. To determine the product's color.",
+      "B. To print barcodes on every product.",
+      "C. To allow devices and systems to exchange information when required.",
+      "D. To replace inventory records."
+    ],
+    correct: 2,
+    whyWrong: [
+      "الشبكة لا تحدد لون المنتج.",
+      "الطباعة وظيفة الطابعات.",
+      "",
+      "الشبكة تنقل البيانات ولا تستبدل سجلات المخزون."
+    ],
+    whyCorrect: "دور الشبكة (Network) هو السماح للأجهزة (مثل الماسحات المحمولة) والأنظمة بتبادل المعلومات في الوقت المطلوب."
+  },
+  {
+    q: "23. What does UPC stand for?",
+    options: [
+      "A. Universal Product Code.",
+      "B. United Packaging Center.",
+      "C. Universal Planning Control.",
+      "D. Unified Product Catalog."
+    ],
+    correct: 0,
+    whyWrong: [
+      "",
+      "اختصار غير صحيح.",
+      "اختصار غير صحيح.",
+      "اختصار غير صحيح."
+    ],
+    whyCorrect: "UPC هو اختصار لكود المنتج العالمي (Universal Product Code)، وهو أحد أشهر أنواع الباركود أحادي الأبعاد."
+  },
+  {
+    q: "24. Which of the following is a common example of a two-dimensional barcode?",
+    options: [
+      "A. SKU.",
+      "B. ERP.",
+      "C. UPC.",
+      "D. QR Code."
+    ],
+    correct: 3,
+    whyWrong: [
+      "SKU هو كود تعريف المخزون وليس باركود ثنائي الأبعاد.",
+      "ERP هو نظام تخطيط موارد المؤسسة.",
+      "UPC هو باركود أحادي الأبعاد (1D) مكون من خطوط طولية.",
+      ""
+    ],
+    whyCorrect: "رمز الاستجابة السريعة (QR Code) هو المثال الأشهر للباركود ثنائي الأبعاد (Two-dimensional barcode)."
+  },
+  {
+    q: "25. What determines the choice between different barcode types?",
+    options: [
+      "A. The color of the warehouse walls.",
+      "B. The company's operational and information requirements.",
+      "C. The number of employees in the design department only.",
+      "D. The product's advertising slogan."
+    ],
+    correct: 1,
+    whyWrong: [
+      "لون جدران المخزن لا علاقة له بنوع الباركود.",
+      "",
+      "عدد مصممي الجرافيك لا يحدد نوع الباركود.",
+      "الشعار الإعلاني لا يؤثر على اختيار تقنية الباركود."
+    ],
+    whyCorrect: "يتم اختيار نوع الباركود المناسب بناءً على المتطلبات التشغيلية والمعلوماتية للشركة (Operational and information requirements)."
+  }
+];
+
+let score = 0;
+let answeredCount = 0;
+const totalQuestions = quizData.filter(item => !item.divider && !item.sectionGap).length;
+
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  let qIndex = 0;
+
+  quizData.forEach((item) => {
+    if (item.divider) {
+      const hr = document.createElement("hr");
+      hr.className = "pdf-divider";
+      container.appendChild(hr);
+      return;
+    }
+    if (item.sectionGap) {
+      const gap = document.createElement("div");
+      gap.className = "section-gap";
+      container.appendChild(gap);
+      return;
+    }
+
+    const currentQIndex = qIndex++;
+    const card = document.createElement("div");
+    card.className = "question-card";
+    card.id = `card-${currentQIndex}`;
+
+    const title = document.createElement("div");
+    title.className = "question-title";
+    title.textContent = item.q;
+    card.appendChild(title);
+
+    const optionsDiv = document.createElement("div");
+    optionsDiv.className = "options-list";
+
+    item.options.forEach((optText, optIdx) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = optText;
+      btn.onclick = () => handleAnswer(currentQIndex, optIdx, item, optionsDiv, feedbackDiv);
+      optionsDiv.appendChild(btn);
+    });
+
+    card.appendChild(optionsDiv);
+
+    const feedbackDiv = document.createElement("div");
+    feedbackDiv.className = "feedback-box";
+    card.appendChild(feedbackDiv);
+
+    container.appendChild(card);
+  });
+
+  updateStats();
+}
+
+function handleAnswer(qIdx, selectedIdx, item, optionsDiv, feedbackDiv) {
+  const buttons = optionsDiv.querySelectorAll(".option-btn");
+  if (buttons[0].disabled) return; // Already answered
+
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === item.correct) {
+      btn.classList.add("reveal-correct");
+    }
+  });
+
+  answeredCount++;
+
+  if (selectedIdx === item.correct) {
+    score++;
+    buttons[selectedIdx].classList.add("selected-correct");
+    feedbackDiv.className = "feedback-box correct";
+    feedbackDiv.innerHTML = `
+      <span class="feedback-status">✅ إجابة صحيحة!</span>
+      <div class="feedback-detail"><strong>لماذا هي صح:</strong> ${item.whyCorrect}</div>
+    `;
+  } else {
+    buttons[selectedIdx].classList.add("selected-wrong");
+    feedbackDiv.className = "feedback-box wrong";
+    feedbackDiv.innerHTML = `
+      <span class="feedback-status">❌ إجابة خاطئة!</span>
+      <div class="feedback-detail"><strong>لماذا إجابتك غلط:</strong> ${item.whyWrong[selectedIdx]}</div>
+      <div class="feedback-detail"><strong>الإجابة الصحيحة هي (${item.options[item.correct]}):</strong> ${item.whyCorrect}</div>
+    `;
+  }
+
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById("score-display").textContent = `النتيجة: ${score} / ${totalQuestions}`;
+  document.getElementById("answered-display").textContent = `تم حل: ${answeredCount} / ${totalQuestions}`;
+}
+
+function resetQuiz() {
+  score = 0;
+  answeredCount = 0;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderQuiz();
+</script>
+
+</body>
+</html>
